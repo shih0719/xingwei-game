@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M16 2l3.6 9.4L29 13l-7.4 6.2L24 29l-8-5.2L8 29l2.4-9.8L3 13l9.4-1.6z%27 fill=%27%237ce0ff%27/%3E%3C/svg%3E">
 <title>星尾夜巡</title>
 <meta name="claude:search" content="星尾夜巡是一款直式放置動作 RPG 網頁遊戲，手機和電腦都能玩。狐耳少女琉璃拿著劍、長槍、弓、法杖或飛鏢自動往前推進、砍怪、放技能，每 5 關挑戰一個 Boss。可以用金幣強化力量、敏捷、體質、智力、幸運五項能力值和技能、抽 D 到 SS 級武器、升級符文、收集魔物圖鑑，再轉生換永久天賦，進度自動存在瀏覽器並有離線收益。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1424,14 +1425,14 @@ const pct=v=>Math.round(v*100)+'%';
 function statLine(id,k){
   const ar=(f,g)=>{ const a=f(), b=withUp(id,k,f); return g(a)+' → '+g(b); };
   if(id==='str')return '攻擊力 '+ar(atkStat,fmt);
-  if(id==='agi')return '攻擊速度 '+ar(aps,v=>v.toFixed(2))+' 次/秒、移動速度 '+ar(()=>Math.round((moveMul()-1)*100),v=>'+'+v+'%');
+  if(id==='agi')return '攻擊速度 '+ar(aps,v=>v.toFixed(2))+' 次/秒、移動速度 '+ar(()=>((moveMul()-1)*100).toFixed(1),v=>'+'+v+'%');
   if(id==='vit')return '生命 '+ar(hpStat,fmt)+'、減傷 '+ar(vitDR,v=>v.toFixed(1)+'%');
   if(id==='int')return '技能傷害 '+ar(()=>Math.round((intSkill()-1)*100),v=>'+'+v+'%')+'、冷卻 '+ar(cdMul,v=>'-'+Math.round((1-v)*100)+'%');
   return '暴擊率 '+ar(critRate,v=>v.toFixed(1)+'%')+'、暴擊傷害 '+ar(critMul,pct)+'、金幣 '+ar(()=>Math.round(sLv('luk')*4),v=>'+'+v+'%');
 }
 function detailRows(){
   const ep=elemPts(), els=Object.keys(ELEM).filter(b=>ep[b]).map(b=>ELEM[b].n+' '+Math.round(elemChance(ep[b])*(wType()===4?1.5:1))+'%');
-  return [['攻擊力',fmt(atkStat())],['生命',fmt(hpStat())],['每秒傷害（估）',fmt(dpsEst())],['攻擊速度',aps().toFixed(2)+' 次/秒'],['移動速度','+'+Math.round((moveMul()-1)*100)+'%'],
+  return [['攻擊力',fmt(atkStat())],['生命',fmt(hpStat())],['每秒傷害（估）',fmt(dpsEst())],['攻擊速度',aps().toFixed(2)+' 次/秒'],['移動速度','+'+((moveMul()-1)*100).toFixed(1)+'%'],
     ['暴擊率',critRate().toFixed(1)+'%'],['暴擊傷害',pct(critMul()*(tv('k_snipe')?1.5:1))],['技能傷害','×'+fx(skillMulAll())],['技能冷卻','-'+Math.round((1-cdMul())*100)+'%'],
     ['減傷',Math.round((1-(1-.06*tv('b_guard'))*(1-vitDR()/100))*100)+'%'],['金幣','×'+fx(goldMul())],['元素觸發',els.length?els.join('、'):'無（成長頁點天賦樹）']];
 }
