@@ -1425,7 +1425,7 @@ const aps=()=>spdMul()/WT().cd;
 const pct=v=>Math.round(v*100)+'%';
 function statLine(id,k){
   const ar=(f,g)=>{ const a=f(), b=withUp(id,k,f); return g(a)+' → '+g(b); };
-  if(id==='str')return '攻擊力 '+ar(atkStat,fmt);
+  if(id==='str')return '攻擊力 '+ar(atkStat,v=>v<1000?v.toFixed(1):fmt(v));
   if(id==='agi')return '攻擊速度 '+ar(aps,v=>v.toFixed(2))+' 次/秒、移動速度 '+ar(()=>((moveMul()-1)*100).toFixed(1),v=>'+'+v+'%');
   if(id==='vit')return '生命 '+ar(hpStat,fmt)+'、減傷 '+ar(vitDR,v=>v.toFixed(1)+'%');
   if(id==='int')return '技能傷害 '+ar(()=>Math.round((intSkill()-1)*100),v=>'+'+v+'%')+'、冷卻 '+ar(cdMul,v=>'-'+Math.round((1-v)*100)+'%');
@@ -1433,7 +1433,7 @@ function statLine(id,k){
 }
 function detailRows(){
   const ep=elemPts(), els=Object.keys(ELEM).filter(b=>ep[b]).map(b=>ELEM[b].n+' '+Math.round(elemChance(ep[b])*(wType()===4?1.5:1))+'%');
-  return [['攻擊力',fmt(atkStat())],['生命',fmt(hpStat())],['每秒傷害（估）',fmt(dpsEst())],['攻擊速度',aps().toFixed(2)+' 次/秒'],['移動速度','+'+((moveMul()-1)*100).toFixed(1)+'%'],
+  return [['攻擊力',atkStat()<1000?atkStat().toFixed(1):fmt(atkStat())],['生命',fmt(hpStat())],['每秒傷害（估）',fmt(dpsEst())],['攻擊速度',aps().toFixed(2)+' 次/秒'],['移動速度','+'+((moveMul()-1)*100).toFixed(1)+'%'],
     ['暴擊率',critRate().toFixed(1)+'%'],['暴擊傷害',pct(critMul()*(tv('k_snipe')?1.5:1))],['技能傷害','×'+fx(skillMulAll())],['技能冷卻','-'+Math.round((1-cdMul())*100)+'%'],
     ['減傷',Math.round((1-(1-.06*tv('b_guard'))*(1-vitDR()/100))*100)+'%'],['金幣','×'+fx(goldMul())],['元素觸發',els.length?els.join('、'):'無（成長頁點天賦樹）']];
 }
